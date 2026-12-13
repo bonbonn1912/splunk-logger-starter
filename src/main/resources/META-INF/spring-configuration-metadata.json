@@ -1,0 +1,10 @@
+{
+  "properties": [
+    {
+      "name": "splunk.anonymization.enabled",
+      "type": "java.lang.Boolean",
+      "description": "Enable log masking. Requires an AnonymizationRules bean.",
+      "defaultValue": false
+    }
+  ]
+}

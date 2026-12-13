@@ -1,0 +1,48 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+}
+
+group = 'de.splunklogger'
+version = '0.1.0-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+    withSourcesJar()
+}
+
+repositories {
+    mavenCentral()
+}
+
+def springBootVersion = providers.gradleProperty('springBootVersion').getOrElse('4.0.10')
+
+dependencies {
+    def bootBom = platform("org.springframework.boot:spring-boot-dependencies:${springBootVersion}")
+    implementation bootBom
+    implementation 'org.springframework.boot:spring-boot-autoconfigure'
+    implementation 'tools.jackson.core:jackson-core'
+    implementation 'org.slf4j:slf4j-api'
+
+    compileOnly 'ch.qos.logback:logback-classic'
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor bootBom
+    annotationProcessor 'org.projectlombok:lombok'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+publishing {
+    publications {
+        library(MavenPublication) {
+            from components.java
+        }
+    }
+}
